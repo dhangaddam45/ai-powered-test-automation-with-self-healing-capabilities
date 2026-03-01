@@ -1,0 +1,49 @@
+version: 3
+seed: 12345
+
+project:
+  name: AI-Powered Test Automation
+  description: Intelligent test automation framework with self-healing capabilities
+  version: 1.0.0
+
+environments:
+  chrome:
+    browser: chrome
+    headless: false
+    
+  chrome-headless:
+    browser: chrome
+    headless: true
+    
+  firefox:
+    browser: firefox
+    headless: false
+
+stages:
+  smoke:
+    timeout: 300
+    retries: 1
+    tests:
+      - tests/test_self_healing.py::TestElementRecoverer::test_initialization
+      
+  unit:
+    timeout: 600
+    retries: 2
+    tests:
+      - tests/test_self_healing.py
+      - tests/test_element_identification.py
+      - tests/test_generation.py
+      - tests/test_visual_testing.py
+      - tests/test_maintenance.py
+      
+  integration:
+    timeout: 1200
+    retries: 1
+    tests:
+      - tests/
+
+reporting:
+  formats:
+    - html
+    - json
+  output_dir: reports/

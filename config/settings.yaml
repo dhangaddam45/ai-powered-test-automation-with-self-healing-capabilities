@@ -1,0 +1,49 @@
+# AI Test Automation Framework Configuration
+
+# Browser settings
+browser: chrome
+headless: false
+implicit_wait: 10
+explicit_wait: 15
+
+# Paths
+screenshot_dir: ./screenshots
+test_reports_dir: ./reports
+logs_dir: ./logs
+baselineDir: ./screenshots/baseline
+
+# Self-healing settings
+enable_self_healing: true
+max_recovery_attempts: 3
+fallback_strategies:
+  - id_based
+  - class_based
+  - xpath_based
+  - text_based
+
+# AI/ML settings
+ai_model_path: ./models
+use_visual_matching: true
+use_semantic_analysis: true
+similarity_threshold: 0.85
+confidence_threshold: 0.7
+
+# Test generation settings
+record_interactions: true
+auto_generate_tests: false
+optimization_level: 2  # 1: basic, 2: advanced, 3: aggressive
+
+# Visual testing settings
+visual_testing_enabled: true
+visual_diff_threshold: 0.95
+highlight_differences: true
+
+# Logging
+log_level: INFO
+log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Performance
+timeout_milliseconds: 5000
+retry_on_failure: 2
+parallel_execution: false
+max_workers: 4

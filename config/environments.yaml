@@ -1,0 +1,41 @@
+# Environment Configuration
+
+dev:
+  base_url: "http://localhost:3000"
+  browser: "chrome"
+  headless: false
+  implicit_wait: 10
+  username: "dev_user"
+  password: "dev_password"
+  api_key: "dev_api_key"
+  debug_mode: true
+
+staging:
+  base_url: "https://staging.example.com"
+  browser: "chrome"
+  headless: true
+  implicit_wait: 15
+  username: "staging_user"
+  password: "staging_password"
+  api_key: "staging_api_key"
+  debug_mode: false
+
+prod:
+  base_url: "https://example.com"
+  browser: "chrome"
+  headless: true
+  implicit_wait: 20
+  username: "prod_user"
+  password: "prod_password"
+  api_key: "prod_api_key"
+  debug_mode: false
+
+test:
+  base_url: "http://test-app:3000"
+  browser: "firefox"
+  headless: true
+  implicit_wait: 10
+  username: "test_user"
+  password: "test_password"
+  api_key: "test_api_key"
+  debug_mode: true
